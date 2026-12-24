@@ -20,6 +20,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    deploy:
+      replicas: 2
 
   nginx:
     image: nginx:alpine
