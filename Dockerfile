@@ -1,5 +1,9 @@
 FROM node:alpine
 
+WORKDIR /app
+
 COPY . .
 
-CMD ["npm", "run", "start:prod"]
+RUN npm ci && npm run build
+
+CMD ["sh", "-c", "npx prisma migrate deploy && node dist/main"]
